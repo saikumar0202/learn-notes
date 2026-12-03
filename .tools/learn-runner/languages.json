@@ -1,0 +1,108 @@
+{
+  "$comment": "learn-runner language registry. Each entry is data only: commands are arrays of args (never shell strings). Placeholders: {file} source file path, {dir} temp run folder, {exe} compiled program path (adds .exe on Windows), {node} the Node.js running this server. See README.md for every field.",
+  "languages": [
+    {
+      "id": "javascript",
+      "label": "JavaScript (Node.js)",
+      "fence": ["javascript", "js", "node", "mjs", "cjs"],
+      "file": "main.js",
+      "detect": ["{node}", "--version"],
+      "run": ["{node}", "{file}"]
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript (Node.js type stripping)",
+      "fence": ["typescript", "ts", "mts"],
+      "file": "main.ts",
+      "detect": ["{node}", "--version"],
+      "minVersion": "22.6.0",
+      "minVersionReason": "Node.js 22.6 or newer is needed to run TypeScript with --experimental-strip-types",
+      "run": ["{node}", "--experimental-strip-types", "--disable-warning=ExperimentalWarning", "{file}"]
+    },
+    {
+      "id": "python",
+      "label": "Python 3",
+      "fence": ["python", "py", "python3"],
+      "file": "main.py",
+      "minVersion": "3.0.0",
+      "minVersionReason": "Python 3 is needed (found Python 2)",
+      "env": { "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1" },
+      "variants": [
+        { "os": ["win32"], "detect": ["python", "--version"], "run": ["python", "-u", "{file}"] },
+        { "os": ["win32"], "detect": ["py", "-3", "--version"], "run": ["py", "-3", "-u", "{file}"] },
+        { "detect": ["python3", "--version"], "run": ["python3", "-u", "{file}"] },
+        { "detect": ["python", "--version"], "run": ["python", "-u", "{file}"] }
+      ]
+    },
+    {
+      "id": "java",
+      "label": "Java (single-file source)",
+      "fence": ["java"],
+      "file": "Main.java",
+      "fileFromCode": { "pattern": "public\\s+(?:(?:final|abstract|sealed|strictfp)\\s+)*(?:class|record|interface|enum)\\s+([A-Za-z_$][A-Za-z0-9_$]*)", "file": "$1.java" },
+      "detect": ["java", "-version"],
+      "minVersion": "11.0.0",
+      "minVersionReason": "Java 11 or newer is needed to launch single-file source programs",
+      "passEnv": ["JAVA_HOME"],
+      "run": ["java", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "{file}"]
+    },
+    {
+      "id": "c",
+      "label": "C (gcc)",
+      "fence": ["c", "h"],
+      "file": "main.c",
+      "detect": ["gcc", "--version"],
+      "compile": ["gcc", "-std=c17", "-O0", "-Wall", "-o", "{exe}", "{file}", "-lm"],
+      "run": ["{exe}"]
+    },
+    {
+      "id": "cpp",
+      "label": "C++20 (g++)",
+      "fence": ["cpp", "c++", "cc", "cxx", "hpp"],
+      "file": "main.cpp",
+      "detect": ["g++", "--version"],
+      "compile": ["g++", "-std=c++20", "-O0", "-Wall", "-o", "{exe}", "{file}"],
+      "run": ["{exe}"]
+    },
+    {
+      "id": "csharp",
+      "label": "C# (.NET 10 file-based app)",
+      "fence": ["csharp", "cs", "c#"],
+      "file": "Program.cs",
+      "detect": ["dotnet", "--version"],
+      "minVersion": "10.0.0",
+      "minVersionReason": ".NET SDK 10 or newer is needed for file-based apps (dotnet run Program.cs); older SDKs need a project",
+      "passEnv": ["DOTNET_ROOT", "NUGET_PACKAGES", "LOCALAPPDATA", "APPDATA", "ProgramFiles", "ProgramFiles(x86)", "ProgramData"],
+      "run": ["dotnet", "run", "{file}"]
+    },
+    {
+      "id": "go",
+      "label": "Go",
+      "fence": ["go", "golang"],
+      "file": "main.go",
+      "detect": ["go", "version"],
+      "passEnv": ["GOROOT", "GOPATH", "GOCACHE", "GOMODCACHE", "LOCALAPPDATA", "APPDATA", "XDG_CACHE_HOME"],
+      "env": { "GOTOOLCHAIN": "local" },
+      "run": ["go", "run", "{file}"]
+    },
+    {
+      "id": "rust",
+      "label": "Rust (rustc)",
+      "fence": ["rust", "rs"],
+      "file": "main.rs",
+      "detect": ["rustc", "--version"],
+      "passEnv": ["RUSTUP_HOME", "CARGO_HOME", "RUSTUP_TOOLCHAIN", "LOCALAPPDATA", "ProgramFiles", "ProgramFiles(x86)", "ProgramData"],
+      "compile": ["rustc", "--edition", "2021", "-o", "{exe}", "{file}"],
+      "run": ["{exe}"]
+    },
+    {
+      "id": "powershell",
+      "label": "PowerShell 7 (pwsh)",
+      "fence": ["powershell", "pwsh", "ps1", "ps"],
+      "file": "main.ps1",
+      "detect": ["pwsh", "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", "$PSVersionTable.PSVersion.ToString()"],
+      "passEnv": ["LOCALAPPDATA", "APPDATA", "ProgramFiles", "PSModulePath"],
+      "run": ["pwsh", "-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "{file}"]
+    }
+  ]
+}

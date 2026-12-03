@@ -1,0 +1,2 @@
+# learn-runner dependencies (run npm ci inside .tools/learn-runner)
+.tools/learn-runner/node_modules/

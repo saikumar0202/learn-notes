@@ -1,0 +1,28 @@
+# Index
+- [useState](react/hooks/use-state.md) — Hook that adds a state variable to a function component and returns its value plus a setter that triggers re-render.
+- [useEffect](react/hooks/use-effect.md) — Hook that runs code after render to synchronize a component with an external system, re-running when dependencies change.
+- [useLayoutEffect](react/hooks/use-layout-effect.md) — Hook like useEffect that runs synchronously after DOM updates but before the browser paints, for measuring layout.
+- [React Compiler](react/compiler/react-compiler.md) — Build-time tool that auto-memoizes React components and hooks, reducing manual useMemo/useCallback/memo.
+- [useMemo](react/hooks/use-memo.md) — Hook that caches a computed value between renders and recalculates it only when its dependencies change.
+- [Reconciliation, keys and state identity](react/react-internals/keys-and-identity.md) — React matches instances by type, position and key; index keys move state, changing a key resets it.
+- [State, batching and the render cycle](react/react-fundamentals/state-and-rendering.md) — Setters queue updates for the next render; batching, in-order replay, render vs commit, stale closures.
+- [Filter context and CALCULATE](power-bi/dax-evaluation-contexts/filter-context.md) — Every cell has its own filter context; filters flow along relationships and CALCULATE rewrites them.
+- [Row context, iterators and context transition](power-bi/dax-evaluation-contexts/row-context-and-iterators.md) — Row context is just "the current row" and does not filter; iterators and context transition explained.
+- [Blocking vs nonblocking assignments and event scheduling](verilog/verilog-language-and-simulation/blocking-vs-nonblocking.md) — `=` updates immediately, `<=` updates in the NBA region; races, inferred hardware and coding rules.
+- [Flip-flops, reset and timing](verilog/sequential-logic/flip-flops-and-timing.md) — D flip-flops sample at the clock edge; sync vs async reset, setup/hold, metastability, X before reset.
+- [Logic gates, Boolean algebra and adders](verilog/digital-foundations/logic-gates-boolean.md) — Gates, truth tables, Boolean algebra and the full adder, written as combinational Verilog.
+- [UVM class hierarchy](uvm/uvm-architecture/class-hierarchy.md) — The UVM base-class tree, what each layer adds, and which class to extend for each testbench part.
+- [Code coverage](uvm/verification-foundations/code-coverage.md) — Automatic line, branch, condition, toggle and FSM coverage, and why 100% code coverage is not enough.
+- [Directed versus constrained-random verification](uvm/verification-foundations/directed-vs-random.md) — Directed tests check what you thought of; constrained random explores legal space, reproducible by seed.
+- [Functional coverage](uvm/verification-foundations/functional-coverage-intro.md) — Covergroups, coverpoints, bins and crosses record which planned scenarios really happened.
+- [UVM objects versus components](uvm/uvm-architecture/objects-vs-components.md) — Components are the permanent, phased structure; objects are data created, copied and discarded any time.
+- [SystemVerilog OOP prerequisites](uvm/verification-foundations/sv-oop-prereqs.md) — Handles vs objects, inheritance, virtual methods, $cast and parameterised classes for UVM.
+- [Transaction-level modelling](uvm/verification-foundations/transaction-level-modeling.md) — Testbenches work in transactions; only driver and monitor touch pins; TLM put/get and analysis write.
+- [Phases, objections and end of test](uvm/uvm-architecture/uvm-phases-and-objections.md) — UVM phase order and direction, time-consuming run phases, and objections that control end of test.
+- [Testbench architecture and transaction flow](uvm/uvm-architecture/uvm-testbench-architecture.md) — Follow a transaction from sequence to scoreboard, and tell a DUT bug from a testbench bug.
+- [Verification planning](uvm/verification-foundations/verification-planning.md) — A verification plan turns the spec into prioritised, measurable items traced to coverage, checks or tests.
+- [Why hardware verification is necessary](uvm/verification-foundations/why-verification.md) — Silicon cannot be patched; verification checks the design against the spec with self-checking tests.
+- [Custom hooks](react/hooks-and-state-architecture/custom-hooks.md) — Custom hooks are functions named useX that call other hooks to share stateful logic, not state, between components.
+- [Reducers and useReducer](react/hooks-and-state-architecture/reducers.md) — useReducer centralizes state transitions in a pure reducer function that takes state and an action, returns new state.
+- [Promises](javascript/fundamentals/variables.md) — An object representing the eventual result of an async operation: pending, then fulfilled or rejected.
+- [Accessible React components](react/quality-accessibility-performance-security-testing/accessibility.md) — Build React UI that works with keyboards and screen readers: semantic HTML, labels, focus, ARIA, live regions.
